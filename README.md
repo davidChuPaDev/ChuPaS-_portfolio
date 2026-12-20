@@ -2,7 +2,7 @@ ChuPaS Software Solutions
 
 Official website for ChuPaS(Creative High-performance User-centric Programming Applications & Systems) — building clean web applications, Python automation tools, mobile apps, Agentic AI, and backend solutions.
 
-Live Site:[dave03-code.github.io/chupas](https://dave03-code.github.io/chupas/)
+Live Site:[ChuPaS() Developer](https://github.com/davidChuPaDev/ChuPaS-_portfolio)
 
 Finished Products
 - Professional Portfolio — Personal software engineering portfolio
