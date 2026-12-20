@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — ChuPaS()</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    @media (max-width: 860px) {
+      #navMenu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #0a101b;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1.25rem;
+        border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+        z-index: 999;
+      }
+      #navMenu.open {
+        display: flex !important;
+      }
+      #navMenu a {
+        padding: 0.4rem 0;
+        font-size: 1.05rem;
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="ChuPaS Logo" />
+        <div>ChuPaS<span>()</span></div>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container grid-2">
+        <div>
+          <span class="eyebrow">Contact Us</span>
+          <h1 style="font-size: clamp(1.9rem, 3.5vw, 2.6rem); margin-bottom: 1rem;">Let's Build Something Smart</h1>
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+            Have a web app idea, need a Python automation bot, or want to collaborate with ChuPaS()? Reach out directly below.
+          </p>
+          <p style="margin-bottom: 0.6rem;"><strong>GitHub:</strong> <a href="https://github.com/dave03-code" target="_blank" rel="noopener" style="color: var(--accent);">dave03-code</a></p>
+          <p style="margin-bottom: 0.6rem;"><strong>Email:</strong> <a href="mailto:onyangodavidonyango03@gmail.com?subject=ChuPaS()%20Project%20Inquiry" style="color: var(--accent);">@ChuPaSInfo</a></p>
+          <p><strong>WhatsApp:</strong> <a href="https://wa.me/254797968578?text=Hello%20ChuPaS()%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" style="color: var(--accent);">me.whatsapp</a></p>
+        </div>
+
+        <form class="form-card" id="contactForm">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" placeholder="Jane Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Project Details</label>
+            <textarea id="message" rows="4" placeholder="Tell us about what you want to build..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          <p id="formStatus" style="margin-top: 0.75rem; font-size: 0.9rem;"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>&copy; <span id="year"></span> ChuPaS() Software Solutions. All rights reserved.</div>
+      <div>Founded by <a href="https://dave03-code.github.io/my_portfolio/" target="_blank" rel="noopener">Onyango David Onyango</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuBtn && navMenu) {
+      menuBtn.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+        menuBtn.textContent = isOpen ? "✕" : "☰";
+      });
+    }
+
+    const yearEl = document.getElementById("year");
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+    if (contactForm && formStatus) {
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = encodeURIComponent(document.getElementById("name").value.trim());
+        const email = document.getElementById("email").value.trim();
+        const message = encodeURIComponent(
+          document.getElementById("message").value.trim() + "\n\nReply to: " + email
+        );
+
+        window.location.href = `mailto:onyangodavidonyango03@gmail.com?subject=${name}&body=${message}`;
+        formStatus.textContent = "Opening your email app to send the message...";
+        formStatus.style.color = "#34d399";
+        contactForm.reset();
+      });
+    }
+  </script>
+</body>
+</html>

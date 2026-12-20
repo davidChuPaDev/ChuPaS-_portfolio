@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChuPaS() — Software Solutions</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* Fallback mobile menu styles to ensure dropdown always works */
+    @media (max-width: 860px) {
+      #navMenu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #0a101b;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1.25rem;
+        border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+        z-index: 999;
+      }
+      #navMenu.open {
+        display: flex !important;
+      }
+      #navMenu a {
+        padding: 0.4rem 0;
+        font-size: 1.05rem;
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="ChuPaS Logo" />
+        <div>ChuPaS<span>()</span></div>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav id="navMenu">
+        <a href="index.html" class="active">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">&gt;_ Software Solutions</span>
+          <h1>Creative, <span class="accent">AI-Integrated</span> Software &amp; Systems</h1>
+          <p>
+            <strong>ChuPaS()</strong> (Creative High-performance User-centric Programming Applications &amp; Systems)
+            builds clean web applications, Python automation tools, mobile apps, Agentic AI, and backend solutions
+            that solve real-world problems with lightweight code.
+          </p>
+          <div class="hero-actions">
+            <a href="products.html" class="btn btn-primary">Explore Products</a>
+            <a href="contact.html" class="btn btn-outline">Start a Project</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80" alt="Clean code on a dark developer screen" />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <h2>Technologies &amp; Core Solutions</h2>
+          <p>Our solutions leverage modern technologies for high performance, security, and future-proof infrastructure.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=800&q=80" alt="AI and automation interface" />
+            <div class="card-body">
+              <h3>Agentic AI &amp; Automation</h3>
+              <p>Smart Python bots, API integrations, and automated workflows that eliminate repetitive manual tasks.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Laptop displaying web development code" />
+            <div class="card-body">
+              <h3>Web &amp; Mobile Apps</h3>
+              <p>Responsive, user-centric interfaces built from scratch for speed across smartphones and desktops.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="Backend server architecture" />
+            <div class="card-body">
+              <h3>Backend &amp; Data Systems</h3>
+              <p>Lightweight APIs, web scrapers, data cleaners, and scalable backend systems built for reliability.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-2">
+        <div>
+          <h2>Custom Development &amp; User-Centric Design</h2>
+          <p style="color: var(--text-muted); margin: 0.9rem 0 1.4rem;">
+            Whether scripting backend bots or crafting responsive websites from scratch, we prioritize clean architecture,
+            intuitive interfaces, and seamless system integration to deliver optimal performance.
+          </p>
+          <a href="about.html" class="btn btn-outline">Learn About ChuPaS()</a>
+        </div>
+        <div class="split-img">
+          <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80" alt="Developer coding on a laptop" />
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="mission-box">
+          <h2>Our Mission</h2>
+          <p>
+            To deliver innovative, lightweight, and reliable software solutions that empower individuals and businesses
+            to achieve their goals efficiently and sustainably.
+          </p>
+          <a href="contact.html" class="btn btn-primary">Work With Us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>&copy; <span id="year"></span> ChuPaS() Software Solutions. All rights reserved.</div>
+      <div>Founded by <a href="https://dave03-code.github.io/my_portfolio/" target="_blank" rel="noopener">Onyango David Onyango</a></div>
+    </div>
+  </footer>
+
+  <!-- Inline script guarantees the mobile menu & year work without relying on external JS -->
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuBtn && navMenu) {
+      menuBtn.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+        menuBtn.textContent = isOpen ? "✕" : "☰";
+      });
+    }
+
+    const yearEl = document.getElementById("year");
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+  </script>
+</body>
+</html>

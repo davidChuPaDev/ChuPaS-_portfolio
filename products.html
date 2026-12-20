@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products &amp; Projects — ChuPaS()</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    @media (max-width: 860px) {
+      #navMenu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #0a101b;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 1.25rem;
+        border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+        z-index: 999;
+      }
+      #navMenu.open {
+        display: flex !important;
+      }
+      #navMenu a {
+        padding: 0.4rem 0;
+        font-size: 1.05rem;
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.png" alt="ChuPaS Logo" />
+        <div>ChuPaS<span>()</span></div>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Toggle menu" aria-expanded="false">☰</button>
+      <nav id="navMenu">
+        <a href="index.html">Home</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <h2>Finished Products</h2>
+          <p>Live applications built and shipped by ChuPaS().</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=900&q=80" alt="Web portfolio interface on laptop" />
+            <div class="card-body">
+              <span class="badge badge-live">Live</span>
+              <h3>Professional Portfolio</h3>
+              <p>A fast, responsive personal developer portfolio built with HTML5, CSS3, and JavaScript, deployed on GitHub Pages.</p>
+              <a href="https://dave03-code.github.io/my_portfolio/" target="_blank" rel="noopener" class="btn btn-outline">View Live Site</a>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?auto=format&fit=crop&w=900&q=80" alt="Crypto charts and learning platform" />
+            <div class="card-body">
+              <span class="badge badge-live">Live</span>
+              <h3>CryptoHub Academy</h3>
+              <p>An educational platform designed to simplify cryptocurrency trading, P2P basics, and digital asset fundamentals.</p>
+              <a href="contact.html" class="btn btn-outline">Request Access</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-header">
+          <h2>In Progress</h2>
+          <p>Active builds currently under development at ChuPaS().</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="Music audio setup" />
+            <div class="card-body">
+              <span class="badge badge-progress">In Progress</span>
+              <h3>SnapSound</h3>
+              <p>Mobile music identification web app that captures audio snippets, queues offline recordings, and identifies tracks via APIs.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=80" alt="News headlines and digital reader" />
+            <div class="card-body">
+              <span class="badge badge-progress">In Progress</span>
+              <h3>HabariHub</h3>
+              <p>A Kenyan news aggregator consolidating RSS feeds with AI-powered summaries, translations, and multi-source coverage.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" alt="Python automation code" />
+            <div class="card-body">
+              <span class="badge badge-progress">In Progress</span>
+              <h3>WhatsApp Document Bot</h3>
+              <p>Automated Python script using messaging APIs to fetch and deliver requested PDF documents instantly via chat.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Data analytics and cleaning dashboard" />
+            <div class="card-body">
+              <span class="badge badge-progress">In Progress</span>
+              <h3>Web Scraper &amp; Data Cleaner</h3>
+              <p>Both Light&heavyweight Python pipeline that extracts structured web data, removes noise, and exports clean datasets for analysis.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>&copy; <span id="year"></span> ChuPaS() Software Solutions. All rights reserved.</div>
+      <div>Founded by <a href="https://dave03-code.github.io/my_portfolio/" target="_blank" rel="noopener">Onyango David Onyango</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
+
+    if (menuBtn && navMenu) {
+      menuBtn.addEventListener("click", () => {
+        const isOpen = navMenu.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+        menuBtn.textContent = isOpen ? "✕" : "☰";
+      });
+    }
+
+    const yearEl = document.getElementById("year");
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+  </script>
+</body>
+</html>
